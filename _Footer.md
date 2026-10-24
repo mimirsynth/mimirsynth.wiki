@@ -1,0 +1,1 @@
+MimirSynth · [Repositorio](https://github.com/MimirSynth/mimirsynth) · [Issues](https://github.com/MimirSynth/mimirsynth/issues) · [Hoja de ruta](https://github.com/orgs/mimirsynth/projects/2) · Apache-2.0
