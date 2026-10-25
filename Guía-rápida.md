@@ -11,7 +11,7 @@ De cero a tener una memoria funcionando, en unos 15 minutos. Los detalles de cad
 git clone https://github.com/MimirSynth/mimirsynth.git && cd mimirsynth
 cp .env.example .env
 # edita .env: define POSTGRES_PASSWORD y MIMIRSYNTH_SESSION_SECRET (openssl rand -hex 32)
-docker compose --profile bundled up -d --build
+docker compose --profile bundled up -d
 ```
 Abre `http://localhost:8000`. Más detalle en [[Instalación]].
 

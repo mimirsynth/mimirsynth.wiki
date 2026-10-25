@@ -34,9 +34,9 @@ Opcionales frecuentes: `MIMIRSYNTH_PORT`, `MIMIRSYNTH_PUBLIC_URL`, `MIMIRSYNTH_C
 
 Arranca:
 ```bash
-docker compose --profile bundled up -d --build
+docker compose --profile bundled up -d
 ```
-La primera vez construye la imagen (varios minutos). Comprueba que está sano:
+La primera vez descarga la imagen publicada (`ghcr.io/mimirsynth/mimirsynth`, para amd64 y arm64). Para construirla desde el código de tu copia, añade `--build`; para fijar una versión, pon `MIMIRSYNTH_VERSION=0.3.0` en `.env`. Comprueba que está sano:
 ```bash
 docker compose ps                       # los tres servicios en "healthy"
 curl -s http://localhost:8000/api/health   # {"ok":true,...}

@@ -11,7 +11,7 @@ From zero to a working memory in about 15 minutes. The details of each step are 
 git clone https://github.com/MimirSynth/mimirsynth.git && cd mimirsynth
 cp .env.example .env
 # edit .env: set POSTGRES_PASSWORD and MIMIRSYNTH_SESSION_SECRET (openssl rand -hex 32)
-docker compose --profile bundled up -d --build
+docker compose --profile bundled up -d
 ```
 Open `http://localhost:8000`. More detail in [[Installation]].
 

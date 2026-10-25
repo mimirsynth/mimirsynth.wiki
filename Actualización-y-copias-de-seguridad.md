@@ -6,8 +6,8 @@
 ```bash
 cd mimirsynth
 # 1. copia de seguridad (ver abajo)
-git pull
-docker compose --profile bundled up -d --build
+docker compose pull        # o `git pull` + `--build` si construyes desde el código
+docker compose --profile bundled up -d
 ```
 Las **migraciones** de la base de datos se aplican solas al arrancar. Tu `.env` y tus volúmenes no se tocan. Revisa antes las [releases](https://github.com/MimirSynth/mimirsynth/releases) por si alguna requiere un paso manual.
 

@@ -6,8 +6,8 @@
 ```bash
 cd mimirsynth
 # 1. back up (see below)
-git pull
-docker compose --profile bundled up -d --build
+docker compose pull        # or `git pull` + `--build` if you build from source
+docker compose --profile bundled up -d
 ```
 Database **migrations** are applied automatically on start. Your `.env` and your volumes are not touched. Check the [releases](https://github.com/MimirSynth/mimirsynth/releases) first in case one needs a manual step.
 
