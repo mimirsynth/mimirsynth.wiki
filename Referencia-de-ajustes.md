@@ -12,7 +12,7 @@ Guía: [[Visión general de la administración]]
 
 | Ajuste | Clave | Por defecto | Rango o valores | Descripción |
 |---|---|---|---|---|
-| Idioma por defecto | `default_language` | `es` | `es` (Español) / `en` (English) | Idioma de la interfaz y de los correos para quien no haya elegido uno propio en «Mi cuenta». Cada persona puede cambiarlo. |
+| Idioma por defecto | `default_language` | `en` | `es` (Español) / `en` (English) | Idioma de la interfaz y de los correos para quien no haya elegido uno propio en «Mi cuenta». Cada persona puede cambiarlo. |
 
 ## Seguridad de cuentas
 

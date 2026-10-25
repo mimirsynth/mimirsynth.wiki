@@ -12,7 +12,7 @@ Guide: [[Administration overview]]
 
 | Setting | Key | Default | Range or values | Description |
 |---|---|---|---|---|
-| Default language | `default_language` | `es` | `es` (Español) / `en` (English) | Language of the interface and emails for anyone who has not chosen their own in “My account”. Each person can change it. |
+| Default language | `default_language` | `en` | `es` (Español) / `en` (English) | Language of the interface and emails for anyone who has not chosen their own in “My account”. Each person can change it. |
 
 ## Account security
 
