@@ -17,9 +17,9 @@ PostgreSQL y FalkorDB **no publican puertos** fuera de la red de Compose.
 
 ## Pasos
 ```bash
-git clone https://github.com/MimirSynth/mimirsynth.git
-cd mimirsynth
-cp .env.example .env
+mkdir mimirsynth && cd mimirsynth
+curl -fsSLO https://github.com/MimirSynth/mimirsynth/releases/latest/download/docker-compose.yml
+curl -fsSL https://github.com/MimirSynth/mimirsynth/releases/latest/download/env.example -o .env
 ```
 Edita `.env`. Lo imprescindible:
 
@@ -36,7 +36,7 @@ Arranca:
 ```bash
 docker compose --profile bundled up -d
 ```
-La primera vez descarga la imagen publicada (`ghcr.io/mimirsynth/mimirsynth`, para amd64 y arm64). Para construirla desde el código de tu copia, añade `--build`; para fijar una versión, pon `MIMIRSYNTH_VERSION=0.3.0` en `.env`. Comprueba que está sano:
+La primera vez descarga la imagen publicada (`ghcr.io/mimirsynth/mimirsynth`, para amd64 y arm64). Para fijar una versión, pon `MIMIRSYNTH_VERSION=0.3.1` en `.env`. Comprueba que está sano:
 ```bash
 docker compose ps                       # los tres servicios en "healthy"
 curl -s http://localhost:8000/api/health   # {"ok":true,...}
@@ -64,7 +64,7 @@ MIMIRSYNTH_FALKOR_HOST=mi-falkordb
 MIMIRSYNTH_FALKOR_PORT=6379
 # opcional: adoptar sus grafos como brains en el primer arranque
 MIMIRSYNTH_BOOTSTRAP_GRAPHS=docs:Documentación,equipo:Equipo
-docker compose up -d --build
+docker compose up -d
 ```
 El formato es `slug:Nombre`. Solo se aplica en el primer arranque (cuando aún no hay ningún brain). Los slugs deben ser minúsculas, números y guiones.
 

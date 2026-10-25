@@ -8,8 +8,9 @@ De cero a tener una memoria funcionando, en unos 15 minutos. Los detalles de cad
 
 ## 1. Arranca la aplicación
 ```bash
-git clone https://github.com/MimirSynth/mimirsynth.git && cd mimirsynth
-cp .env.example .env
+mkdir mimirsynth && cd mimirsynth
+curl -fsSLO https://github.com/MimirSynth/mimirsynth/releases/latest/download/docker-compose.yml
+curl -fsSL https://github.com/MimirSynth/mimirsynth/releases/latest/download/env.example -o .env
 # edita .env: define POSTGRES_PASSWORD y MIMIRSYNTH_SESSION_SECRET (openssl rand -hex 32)
 docker compose --profile bundled up -d
 ```

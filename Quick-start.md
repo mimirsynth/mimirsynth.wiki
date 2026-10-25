@@ -8,8 +8,9 @@ From zero to a working memory in about 15 minutes. The details of each step are 
 
 ## 1. Start the application
 ```bash
-git clone https://github.com/MimirSynth/mimirsynth.git && cd mimirsynth
-cp .env.example .env
+mkdir mimirsynth && cd mimirsynth
+curl -fsSLO https://github.com/MimirSynth/mimirsynth/releases/latest/download/docker-compose.yml
+curl -fsSL https://github.com/MimirSynth/mimirsynth/releases/latest/download/env.example -o .env
 # edit .env: set POSTGRES_PASSWORD and MIMIRSYNTH_SESSION_SECRET (openssl rand -hex 32)
 docker compose --profile bundled up -d
 ```
