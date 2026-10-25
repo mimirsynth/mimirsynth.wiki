@@ -2,44 +2,56 @@
 
 # OIDC identity
 
-The **Identity (OIDC)** section of administration. It lets people sign in with an **external identity provider** (PocketID, Keycloak, Authentik, Entra ID, Google…) as well as with their own account. It is **optional**: MimirSynth works without it.
+The **Identity** section of administration. It lets people sign in with one or several **external identity providers** (PocketID, Keycloak, Authentik, Entra ID, Google…) as well as with their own account. It is **optional**: MimirSynth works without it.
 
-> OIDC sign-in **does not replace** the account system: each person still has their account, and the provider is **linked** to it. By default only people who already have an account or invitation can sign in.
+> OIDC sign-in **does not replace** the account system: each person still has their account, and each provider is **linked** to it. By default only people who already have an account or invitation can sign in.
 
-## Basic setup
-1. At your provider, register an **application (OIDC client)**. The screen shows the **return URL** (`…/api/auth/callback`) you must register, with a copy button.
-2. Fill in the fields:
+## Providers
+The section lists the **sign-in providers**. Each one has its **own** connection, automatic sign-up policy and group roles, and shows **its own button** ("Sign in with …") on the access screen. You can **add**, **edit**, **test the connection** and **delete** them.
+
+1. At your provider, register an **application (OIDC client)**. Each provider card shows its **return URL** (`…/api/auth/callback/<identifier>`; for the one imported from a previous version it is still `…/api/auth/callback`), with a copy button.
+2. Press **Add provider** and fill in:
    | Field | What to put |
    |---|---|
-   | **Public URL** | The address used to reach MimirSynth (`https://mimirsynth.example.com`). Used to build the return URL |
+   | **Identifier** | Short name used in the URLs (lowercase, numbers, hyphens). **It cannot be changed** afterwards |
+   | **Button label** | Text of the sign-in button ("Sign in with *label*") |
    | **OIDC issuer** | Provider base URL; it must publish `/.well-known/openid-configuration` |
    | **Client ID** | The registered application's identifier |
-   | **Client secret** | Stored **encrypted** and not shown again |
+   | **Client secret** | Stored **encrypted** and never shown again. When editing, leave it empty to keep the saved one |
    | **Scopes** | Permissions requested (default `openid profile email`) |
-3. Press **Test connection**: it reads the provider's discovery document. **An issuer that does not respond cannot be saved**, so that nobody is locked out by a mistake.
-4. Save. The client is recreated without a restart and the "Sign in with your identity provider" button appears on the access screen.
+   | **Active** | A disabled provider is not offered on the access screen |
+3. **An issuer that does not respond cannot be saved**, so that nobody is locked out by a mistake. **Test connection** reads the provider's discovery document.
+4. The **Public URL** (shared setting, below the list) is used to build the return URLs.
+
+**Deleting** a provider unlinks the identities of the people who used it. It is **refused** if someone would be left with no way to sign in (no password and no other provider): give them a password or link another provider first.
+
+> **Upgrading from 0.4 or earlier:** the single provider you had configured (from the interface or from the `MIMIRSYNTH_OIDC_*` variables) is imported **once**, on the first start, as the provider `oidc`, with the **same return URL**: you do not need to change anything at your provider. From then on, manage it only here; the variables are no longer read and you can remove them from `.env`.
 
 ## Who can sign in
-Someone signs in through OIDC if they meet **one** of these conditions, always with an **email verified** by the provider:
+Someone signs in through a provider if they meet **one** of these conditions, always with an **email verified** by the provider:
 1. Their identity is already **linked** to an account.
 2. They have an **active or invited** account with **the same email**: it is then linked automatically.
 3. Their email is in **Instance administrators**: they are registered as administrator.
-4. **Automatic sign-up** is enabled and their email is from an **allowed domain**.
+4. The provider has **automatic sign-up** enabled and their email is from one of its **allowed domains**.
 In any other case they will see "Your account is not registered on this instance". A **disabled** account does not sign in.
 
-### Access settings
+### Per-provider settings
+| Setting | Default | Notes |
+|---|---|---|
+| **Accept unverified emails** | No | Some providers do not send `email_verified`. If enabled they are accepted, but anyone who can register someone else's email at the provider could sign in as that person. **Do not enable it unless you fully trust the provider** |
+| **Automatic sign-up** | No (invited only) | The account is created without an invitation, only for the allowed domains |
+| **Allowed domains** | empty | Domains (comma-separated, e.g. `example.com`) to which automatic sign-up applies. Empty = none |
+
+### Shared settings
 | Setting | Default | Notes |
 |---|---|---|
 | **Instance administrators** | empty | Emails (comma-separated) that are administrators when signing in |
-| **Accept unverified emails** | No | Some providers do not send `email_verified`. With "Yes" they are accepted, but anyone who can register someone else's email at the provider could sign in as that person. **Do not enable it unless you fully trust your provider** |
-| **Automatic sign-up** | No (invited only) | "Yes, for the allowed domains": the account is created without an invitation |
-| **Allowed domains** | empty | Domains (comma-separated, e.g. `example.com`) to which automatic sign-up applies. Empty = none |
 | **Account management** | empty | URL of your provider's page where password and two-factor are managed; it is linked from [[My account]] |
 
 **Automatic sign-up:** the new account is a **user** (not administrator), **with no access to any brain** except what its groups give it. It is **never** applied to unverified emails, even if you enable "Accept unverified emails".
 
 ## Groups and roles
-If your provider sends each person's **groups** in a field of its identity, you can give them roles automatically.
+If a provider sends each person's **groups** in a field of its identity, you can give roles automatically (each provider has its own rules).
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -51,17 +63,24 @@ Example for **Roles by group**: `curators=docs:curator, readers=docs:reader`.
 
 How it works:
 - Applied **on every sign-in**.
-- They only **grant**: the role is given if the person does not already have an **equal or higher** one; they **never lower or remove** (removing someone from a group does not take their access away: do it in [[Administer users]]).
-- By group, **"owner" is never granted**.
+- They **grant** the role if the person does not already have an **equal or higher** one, and **never lower** an existing one. By group, **"owner" is never granted**.
+- They are also **revoked**: when someone **leaves a group**, the next time they sign in they lose what that group gave them (the administrator role or the brain role). If the group had **raised** a role (for example from reader to curator), they go back to the previous one.
+- What was set **by hand** is **never touched**: roles that already existed before 0.5, roles an administrator sets or changes afterwards in [[Administer users]], and roles the person already had at an equal or higher level.
+- Safeguards: the **last active administrator is never revoked**; and **if the provider does not send the groups field** nothing is revoked (a configuration mistake must not leave everyone without access). When the administrator role is revoked, that person's open sessions are closed.
 - Rules with a brain that does not exist or an invalid role are ignored.
 
+## Linking several providers to one account
+Each person can link and unlink providers in [[My account]] → Security → **Linked identities**. Linking goes through the provider and adds it to the current account; an identity that already belongs to another account is rejected. The last way to sign in cannot be unlinked.
+
 ## The local administrator and mixed mode
-With OIDC active, **accounts with passwords keep working**: they serve as an emergency access if the provider goes down. Keep at least one administrator account with a password (and two-factor).
+With a provider active, **accounts with passwords keep working**: they serve as an emergency access if the provider goes down. Keep at least one administrator account with a password (and two-factor).
 
 ## Troubleshooting
 | Symptom | Likely cause |
 |---|---|
-| The configuration will not save | The issuer does not respond or does not publish the discovery document (use "Test connection") |
-| "invalid redirect_uri" at the provider | The registered return URL does not match the one shown (scheme, domain, path) |
+| The provider will not save | The issuer does not respond or does not publish the discovery document (use "Test connection") |
+| "invalid redirect_uri" at the provider | The registered return URL does not match the one shown on the provider card (scheme, domain, path) |
 | "Your account is not registered" | No account/invitation with that email, the email is not verified, or the domain is not allowed |
 | Signs in without the expected roles | The provider does not send the groups field, or the claim name does not match |
+| Lost a role after leaving a group | Expected: roles granted by a group are revoked when you leave it |
+| The first sign-in fails and the next works | The provider took too long to answer the discovery request; retry |

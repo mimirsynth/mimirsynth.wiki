@@ -33,6 +33,7 @@ Plantilla comentada: [`.env.example`](https://github.com/MimirSynth/mimirsynth/b
 | `MIMIRSYNTH_PUBLIC_URL` | vacío | URL pública (OIDC y enlaces de invitación) |
 | `MIMIRSYNTH_COOKIE_SECURE` | `false` | `true` si sirves por HTTPS |
 | `MIMIRSYNTH_ADMIN_EMAILS` | vacío | Emails que se dan de alta como administrador al entrar por OIDC |
+| `MIMIRSYNTH_OIDC_*` | — | **Solo se leen una vez**, en el primer arranque tras actualizar a la 0.5, para importar el proveedor que tuvieras como `oidc`. Después los proveedores se gestionan en Administración → Identidad y estas variables se pueden quitar |
 
 ## Motores por defecto
 Se usan **solo si aún no hay un motor configurado en la interfaz** ([[Proveedores de IA]]).

@@ -16,6 +16,9 @@ Your profile, your security, your API tokens and your activity. It is under your
 - If so far you only signed in through your identity provider (OIDC), you can **set a password** to also sign in directly, in case the provider is unavailable.
 - Changing it **signs you out on all other devices**.
 
+### Linked identities
+The external providers (OIDC) you can sign in with. **Link** another one to have more than one way in, or **unlink** one you no longer use. Linking goes through the provider and is added to this account; an identity that already belongs to another account is rejected, and you cannot unlink your only way to sign in (set a password first). See [[OIDC identity]].
+
 ### Two-step verification (two-factor)
 It adds to the password a 6-digit code from an **authenticator app** (Aegis, 2FAS, Google Authenticator, Bitwarden…). It is only available if you have your own password.
 

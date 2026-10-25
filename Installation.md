@@ -36,7 +36,7 @@ Start it:
 ```bash
 docker compose --profile bundled up -d
 ```
-The first time it downloads the published image (`ghcr.io/mimirsynth/mimirsynth`, for amd64 and arm64). To pin a version, set `MIMIRSYNTH_VERSION=0.3.1` in `.env`. Check that it is healthy:
+The first time it downloads the published image (`ghcr.io/mimirsynth/mimirsynth`, for amd64 and arm64). To pin a version, set `MIMIRSYNTH_VERSION=0.5.0` in `.env`. Check that it is healthy:
 ```bash
 docker compose ps                          # the three services "healthy"
 curl -s http://localhost:8000/api/health   # {"ok":true,...}

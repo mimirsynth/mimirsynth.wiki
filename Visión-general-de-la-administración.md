@@ -14,7 +14,7 @@ El icono del engranaje de la barra lateral abre **Administración**. Las seccion
 | **Brain** | Acceso al brain | Crear/editar/borrar brains, miembros y tokens | [[Administrar brains y miembros]] |
 | **Cuentas** | Usuarios | Altas, invitaciones, roles, bloqueos | [[Administrar usuarios]] |
 | | Seguridad | Contraseñas, bloqueo, doble factor obligatorio | [[Seguridad y doble factor]] |
-| | Identidad (OIDC) | Inicio de sesión con un proveedor externo | [[Identidad OIDC]] |
+| | Identidad | Inicio de sesión con uno o varios proveedores externos | [[Identidad OIDC]] |
 | | Correo (SMTP) | Envío de invitaciones y recuperaciones | [[Correo SMTP]] |
 | **Modelos de IA** | Modelo LLM, Embeddings, Decisor | Los tres motores | [[Proveedores de IA]] |
 | **Documentos** | Carpetas | Raíces de las fuentes de carpetas | [[Carpetas y límites]] |

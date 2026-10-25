@@ -34,6 +34,7 @@ Commented template: [`.env.example`](https://github.com/MimirSynth/mimirsynth/bl
 | `MIMIRSYNTH_COOKIE_SECURE` | `false` | `true` if you serve over HTTPS |
 | `MIMIRSYNTH_DEFAULT_LANGUAGE` | `en` | Default interface and email language (`en` or `es`) |
 | `MIMIRSYNTH_ADMIN_EMAILS` | empty | Emails registered as administrator when signing in through OIDC |
+| `MIMIRSYNTH_OIDC_*` | — | **Only read once**, on the first start after upgrading to 0.5, to import the provider you had as `oidc`. After that, providers are managed in Administration → Identity and these variables can be removed |
 
 ## Default engines
 Used **only if no engine is configured in the interface yet** ([[AI providers]]).

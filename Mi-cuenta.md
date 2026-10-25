@@ -16,6 +16,9 @@ Tu perfil, tu seguridad, tus tokens de API y tu actividad. Está en el icono de 
 - Si hasta ahora solo entrabas por tu proveedor de identidad (OIDC), puedes **definir una contraseña** para entrar también directamente, por si el proveedor no está disponible.
 - Al cambiarla se **cierra la sesión en el resto de dispositivos**.
 
+### Identidades vinculadas
+Los proveedores externos (OIDC) con los que puedes entrar. **Vincula** otro para tener más de una forma de acceso, o **desvincula** uno que ya no uses. Vincular pasa por el proveedor y se añade a esta cuenta; una identidad que ya es de otra cuenta se rechaza, y no puedes desvincular tu única forma de entrar (pon antes una contraseña). Ver [[Identidad OIDC]].
+
 ### Verificación en dos pasos (doble factor)
 Añade a la contraseña un código de 6 dígitos de una **app de autenticación** (Aegis, 2FAS, Google Authenticator, Bitwarden…). Solo está disponible si tienes contraseña propia.
 

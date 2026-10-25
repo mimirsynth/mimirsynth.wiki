@@ -14,7 +14,7 @@ The gear icon in the side bar opens **Administration**. Sections are in a list o
 | **Brain** | Brain access | Create/edit/delete brains, members and tokens | [[Brains and members]] |
 | **Accounts** | Users | Sign-ups, invitations, roles, locks | [[Administer users]] |
 | | Security | Passwords, lockout, mandatory two-factor | [[Security and two-factor]] |
-| | Identity (OIDC) | Sign-in with an external provider | [[OIDC identity]] |
+| | Identity | Sign-in with one or several external providers | [[OIDC identity]] |
 | | Email (SMTP) | Sending invitations and recoveries | [[SMTP email]] |
 | **AI models** | LLM model, Embeddings, Decider | The three engines | [[AI providers]] |
 | **Documents** | Folders | Roots of folder sources | [[Folders and limits]] |
@@ -31,6 +31,6 @@ All numeric and text parameters, with their defaults and ranges, are in [[Settin
 - The **Save** and **Cancel** buttons only appear if you change something; **Restore** only if the value differs from the default.
 - They apply **without a restart** (there is a cache of about 5 seconds, so it may take a moment to be noticed).
 - Each field validates its format and range.
-- **Secrets** (SMTP password, OIDC secret, engine keys) are stored **encrypted** and **never shown again**: to change them you must type a new one.
+- **Secrets** (SMTP password, OIDC client secrets, engine keys) are stored **encrypted** and **never shown again**: to change them you must type a new one.
 - Every change is recorded in the [[Audit log]] (secrets without their value).
 - A setting's **default value** is its equivalent environment variable, if any, or the factory value. See [[Environment variables]].
