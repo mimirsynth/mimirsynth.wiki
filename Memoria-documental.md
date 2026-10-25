@@ -1,3 +1,5 @@
+[English](Document-memory) · **Español**
+
 # Memoria documental
 
 Además de la memoria «destilada» (episodios → hechos), MimirSynth guarda **documentos**: manuales, notas, páginas de wiki, PDF. Esta página explica cómo funciona por dentro y cómo sacarle partido. La parte de uso está en [[Conocimiento]].

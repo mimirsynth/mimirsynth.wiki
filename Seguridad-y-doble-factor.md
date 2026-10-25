@@ -1,3 +1,5 @@
+[English](Security-and-two-factor) · **Español**
+
 # Seguridad y doble factor
 
 Sección **Seguridad** de la administración: la política de las cuentas propias. Todos los valores se aplican sin reiniciar.

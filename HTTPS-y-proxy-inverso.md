@@ -1,3 +1,5 @@
+[English](HTTPS-and-reverse-proxy) · **Español**
+
 # HTTPS y proxy inverso
 
 No publiques el puerto de MimirSynth directamente en Internet sin TLS: las contraseñas y las cookies de sesión viajarían en claro. Pon delante un **proxy inverso** (Caddy, Traefik, nginx, un túnel…) que termine el HTTPS.

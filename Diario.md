@@ -1,3 +1,5 @@
+[English](Journal) · **Español**
+
 # Diario
 
 El **diario** lista los **episodios** del brain: lo que se le ha contado, **tal cual y por orden de llegada**. Cada propuesta aprobada, nota o mensaje es un episodio. Después, de cada episodio se extraen los **hechos** (pestaña [[Hechos]]), que son el conocimiento ya destilado; el episodio conserva el texto original por si hay que volver a él.

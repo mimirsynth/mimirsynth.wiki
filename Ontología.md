@@ -1,3 +1,5 @@
+[English](Ontology) · **Español**
+
 # Ontología
 
 La **ontología** de un brain define qué **tipos de entidad** y **tipos de relación** puede extraer el ingestor al escribir, y entre qué tipos se permite cada relación. **Sin ontología, el modelo inventa tipos y relaciones libremente**, y el grafo se llena de variantes y ruido. Con ella, la extracción es mucho más consistente.

@@ -1,3 +1,5 @@
+[English](Ask) · **Español**
+
 # Preguntar
 
 Aquí pruebas el **recall**: lo mismo que hace un agente cuando consulta la memoria antes de responder. Sirve para comprobar qué encontraría tu agente y para depurar por qué una respuesta es mala.

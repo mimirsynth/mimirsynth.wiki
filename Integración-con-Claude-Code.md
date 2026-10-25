@@ -1,3 +1,5 @@
+[English](Claude-Code-integration) · **Español**
+
 # Integración con Claude Code
 
 El repositorio incluye, en [`integrations/claude-code`](https://github.com/MimirSynth/mimirsynth/tree/main/integrations/claude-code), dos scripts de Python (sin dependencias) para conectar [Claude Code](https://claude.com/claude-code) a un brain:

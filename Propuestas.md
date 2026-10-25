@@ -1,3 +1,5 @@
+[English](Proposals) · **Español**
+
 # Propuestas
 
 La **cuarentena de aportaciones**. Es la única vía por la que entra memoria nueva al grafo: lo que envía un colaborador (o un agente con token de colaborador) **no se incorpora hasta que alguien lo aprueba**. Así un agente que se equivoca, o un texto dudoso, no ensucia la memoria.

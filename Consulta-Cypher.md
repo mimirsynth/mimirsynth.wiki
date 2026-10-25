@@ -1,3 +1,5 @@
+[English](Cypher-query) · **Español**
+
 # Consulta Cypher
 
 Consola para lanzar consultas **Cypher de solo lectura** directamente contra el grafo del brain. Es una herramienta para usuarios avanzados: cuando la interfaz no ofrece la vista que necesitas.

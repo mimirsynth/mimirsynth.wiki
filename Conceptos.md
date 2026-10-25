@@ -1,3 +1,5 @@
+[English](Concepts) · **Español**
+
 # Conceptos
 
 Antes de usar MimirSynth conviene tener claras unas pocas ideas. Todo lo demás se apoya en ellas.

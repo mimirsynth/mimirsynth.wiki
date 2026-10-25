@@ -1,3 +1,5 @@
+[English](Type-corrector) · **Español**
+
 # Corrector de tipos
 
 Pestaña **Corrector de tipos** de [[Vocabulario]] (solo administradores del brain). Reclasifica **entidades que quedaron con un tipo genérico** (Object, Organization, Location…) y que en realidad son otra cosa.

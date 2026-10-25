@@ -1,3 +1,5 @@
+[English](Merge-duplicates) · **Español**
+
 # Fusionar duplicados
 
 Pestaña **Duplicados** de [[Vocabulario]]. Muestra **grupos de entidades que probablemente son la misma cosa**: mismo nombre salvo la versión o las mayúsculas (por ejemplo «Servidor 2» y «servidor 2», o «Nextcloud» y «Nextcloud 29»).

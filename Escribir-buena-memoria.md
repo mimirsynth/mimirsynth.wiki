@@ -1,3 +1,5 @@
+[English](Writing-good-memory) · **Español**
+
 # Escribir buena memoria
 
 La calidad de lo que recuerda MimirSynth depende de lo que le cuentas. Un modelo extrae hechos de tus textos: si el texto es claro, concreto y fechado, el grafo sale limpio; si es vago, sale ruido. Estas pautas valen para personas y para agentes.

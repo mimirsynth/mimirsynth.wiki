@@ -1,3 +1,5 @@
+[English](Administration-overview) · **Español**
+
 # Visión general de la administración
 
 El icono del engranaje de la barra lateral abre **Administración**. Las secciones están en una lista a la izquierda, agrupadas (en móvil, arriba), y cada una es una tarjeta con su título y su descripción. La sección activa va en la dirección (`?seccion=…`), así que puedes enlazarla.
@@ -17,7 +19,8 @@ El icono del engranaje de la barra lateral abre **Administración**. Las seccion
 | **Modelos de IA** | Modelo LLM, Embeddings, Decisor | Los tres motores | [[Proveedores de IA]] |
 | **Documentos** | Carpetas | Raíces de las fuentes de carpetas | [[Carpetas y límites]] |
 | | Límites | Tamaños máximos de ficheros | [[Carpetas y límites]] |
-| **Sistema** | Recuerdo | Parámetros del recall documental e índice | [[Recuerdo e ingesta]] |
+| **Sistema** | General | Idioma por defecto | [[Referencia de ajustes]] |
+| | Recuerdo | Parámetros del recall documental e índice | [[Recuerdo e ingesta]] |
 | | Ingesta y trabajos | Reintentos y retención | [[Recuerdo e ingesta]] |
 | | Auditoría | Registro de acciones | [[Auditoría]] |
 

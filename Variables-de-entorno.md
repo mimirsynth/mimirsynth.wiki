@@ -1,3 +1,5 @@
+[English](Environment-variables) · **Español**
+
 # Variables de entorno
 
 El entorno (`.env`) lleva **solo lo necesario para arrancar y conectar**. Todo lo demás se cambia en [Administración](Visión-general-de-la-administración) y se aplica sin reiniciar; si una variable equivalente existe, solo hace de **valor por defecto** (ver [[Referencia de ajustes]]).

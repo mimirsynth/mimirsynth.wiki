@@ -1,3 +1,5 @@
+[English](Overview) · **Español**
+
 # Resumen
 
 Pantalla de inicio. Muestra el estado del **brain activo** de un vistazo: cuánto conocimiento tiene, cómo ha evolucionado y qué es lo más importante en él. Es de solo lectura.

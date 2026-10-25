@@ -1,3 +1,5 @@
+[English](Graph) · **Español**
+
 # Grafo
 
 Una vista de **mapa** del conocimiento: las entidades son nodos y los hechos son las aristas que los unen. Ideal para descubrir cómo se relaciona todo y detectar cosas raras (entidades aisladas, nodos duplicados, relaciones inesperadas).

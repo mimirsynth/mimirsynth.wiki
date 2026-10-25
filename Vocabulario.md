@@ -1,3 +1,5 @@
+[English](Vocabulary) · **Español**
+
 # Vocabulario
 
 El **vocabulario** es el conjunto de tipos de relación y de entidad que existen en el grafo. Con el tiempo, el LLM crea cientos de variantes («CorreEn», «EstáEn», «AlojadoEn»…) y entidades duplicadas («Servidor 1», «servidor-1»). Esta pantalla sirve para **ver ese desorden y arreglarlo** sin tocar el grafo a mano.

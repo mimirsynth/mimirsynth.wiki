@@ -1,3 +1,5 @@
+[English](Quick-start) · **Español**
+
 # Guía rápida
 
 De cero a tener una memoria funcionando, en unos 15 minutos. Los detalles de cada paso están en las páginas enlazadas.

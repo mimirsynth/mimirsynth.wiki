@@ -1,3 +1,5 @@
+[English](Jobs) · **Español**
+
 # Trabajos
 
 La **cola de trabajos**: todo lo que la aplicación hace **en segundo plano** en el brain activo. Sirve para ver si algo va lento, fallar o esperar, y para reintentar o cancelar.

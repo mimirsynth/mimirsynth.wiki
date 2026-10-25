@@ -1,3 +1,5 @@
+[English](Troubleshooting) · **Español**
+
 # Solución de problemas
 
 Primero, mira el estado: `docker compose ps`, `docker compose logs mimirsynth --tail 100` y `curl http://localhost:8000/api/health`. Después busca tu síntoma.

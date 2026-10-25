@@ -1,3 +1,5 @@
+[English](REST-API) · **Español**
+
 # API REST
 
 Toda la funcionalidad de la interfaz está disponible por una API REST JSON bajo `/api`. Con la aplicación en marcha, la **documentación interactiva (OpenAPI)** está en `https://tu-servidor/docs`, con todos los parámetros y esquemas. Esta página es el mapa.

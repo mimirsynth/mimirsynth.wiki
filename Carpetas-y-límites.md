@@ -1,3 +1,5 @@
+[English](Folders-and-limits) · **Español**
+
 # Carpetas y límites
 
 Dos secciones del grupo **Documentos** de la administración (solo el administrador de la instancia).

@@ -1,3 +1,5 @@
+[English](Glossary) · **Español**
+
 # Glosario
 
 | Término | Significado |

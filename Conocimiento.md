@@ -1,3 +1,5 @@
+[English](Knowledge) · **Español**
+
 # Conocimiento
 
 La **memoria documental**: ficheros y páginas de wikis que el brain conserva, trocea y permite buscar **por significado y por texto**. A diferencia de los episodios, los documentos **no se convierten en hechos**: se citan con su procedencia. Para entender el diseño, ver [[Memoria documental]].

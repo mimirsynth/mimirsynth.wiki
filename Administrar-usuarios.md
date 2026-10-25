@@ -1,3 +1,5 @@
+[English](Administer-users) · **Español**
+
 # Administrar usuarios
 
 Sección **Usuarios** de la administración (solo el administrador de la instancia). Gestiona las **cuentas propias** de MimirSynth: altas, invitaciones, roles, bloqueos y bajas.

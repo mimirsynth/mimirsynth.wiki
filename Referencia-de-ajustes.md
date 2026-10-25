@@ -1,8 +1,18 @@
+[English](Settings-reference) · **Español**
+
 # Referencia de ajustes
 
 Todos los ajustes que se cambian en **Administración** (solo el administrador de la instancia), agrupados por sección. Se aplican **sin reiniciar**. Si existe la variable de entorno equivalente (`MIMIRSYNTH_<CLAVE_EN_MAYÚSCULAS>`), hace de **valor por defecto**, y «Restaurar» vuelve a él. Los secretos (contraseña SMTP, secreto OIDC) se guardan cifrados y no se muestran.
 
 Esta página se genera a partir del código; ver también [[Visión general de la administración]].
+
+## General
+
+Guía: [[Visión general de la administración]]
+
+| Ajuste | Clave | Por defecto | Rango o valores | Descripción |
+|---|---|---|---|---|
+| Idioma por defecto | `default_language` | `es` | `es` (Español) / `en` (English) | Idioma de la interfaz y de los correos para quien no haya elegido uno propio en «Mi cuenta». Cada persona puede cambiarlo. |
 
 ## Seguridad de cuentas
 

@@ -1,3 +1,5 @@
+[English](My-account) · **Español**
+
 # Mi cuenta
 
 Tu perfil, tu seguridad, tus tokens de API y tu actividad. Está en el icono de tu avatar de la barra lateral. Las secciones están en la lista de la izquierda (en móvil, arriba).
@@ -5,6 +7,7 @@ Tu perfil, tu seguridad, tus tokens de API y tu actividad. Está en el icono de 
 ## Perfil
 - **Avatar:** sube una imagen (PNG, JPEG o WebP, hasta **1 MB**) o **Quítala** para volver a la del proveedor de identidad o a tus iniciales.
 - **Nombre visible:** cómo apareces en la aplicación. Si lo dejas vacío se usa el del proveedor de identidad.
+- **Idioma:** el idioma de la interfaz (español o inglés); se guarda en tu cuenta y vale en cualquier dispositivo.
 - **Cuenta:** tu correo, tu rol en la instancia (administrador o usuario), cuándo se creó la cuenta, tu último acceso y los **brains** a los que tienes acceso con tu rol en cada uno.
 
 ## Seguridad

@@ -1,48 +1,51 @@
-**[Home](Home)**
+**[MimirSynth](Home)** · [Español](Inicio)
 
-**Empezar**
-- [[Conceptos]]
-- [[Guía rápida]]
-- [[Instalación]]
-- [[Actualización y copias de seguridad]]
-- [[HTTPS y proxy inverso]]
+**Start**
+- [[Concepts]]
+- [[Quick start]]
+- [[Installation]]
+- [[Upgrade and backups]]
+- [[HTTPS and reverse proxy]]
 
-**Usar**
-- [[Resumen]]
-- [[Diario]]
-- [[Hechos]]
-- [[Conocimiento]]
-- [[Preguntar]]
-- [[Grafo]]
-- [[Consulta Cypher]]
-- [[Propuestas]]
-- [[Vocabulario]]
-- [[Trabajos]]
-- [[Mi cuenta]]
+**Use**
+- [[Overview]]
+- [[Journal]]
+- [[Facts]]
+- [[Knowledge]]
+- [[Ask]]
+- [[Graph]]
+- [[Cypher query]]
+- [[Proposals]]
+- [[Vocabulary]]
+- [[Jobs]]
+- [[My account]]
 
-**Administrar**
-- [[Visión general de la administración]]
-- [[Administrar brains y miembros]]
-- [[Administrar usuarios]]
-- [[Seguridad y doble factor]]
-- [[Identidad OIDC]]
-- [[Correo SMTP]]
-- [[Proveedores de IA]]
-- [[Carpetas y límites]]
-- [[Recuerdo e ingesta]]
-- [[Auditoría]]
-- [[Referencia de ajustes]]
-- [[Roles y permisos]]
+**Administer**
+- [[Administration overview]]
+- [[Brains and members]]
+- [[Administer users]]
+- [[Security and two-factor]]
+- [[OIDC identity]]
+- [[SMTP email]]
+- [[AI providers]]
+- [[Folders and limits]]
+- [[Recall and ingestion]]
+- [[Audit log]]
+- [[Settings reference]]
+- [[Roles and permissions]]
 
-**Agentes**
-- [[Conectar agentes]]
-- [[API REST]]
-- [[Integración con Claude Code]]
-- [[Escribir buena memoria]]
-- [[Memoria documental]]
+**Agents**
+- [[Connect agents]]
+- [[REST API]]
+- [[Claude Code integration]]
+- [[Writing good memory]]
+- [[Document memory]]
 
-**Referencia**
-- [[Variables de entorno]]
-- [[Glosario]]
-- [[Preguntas frecuentes]]
-- [[Solución de problemas]]
+**Reference**
+- [[Environment variables]]
+- [[Glossary]]
+- [[FAQ]]
+- [[Troubleshooting]]
+
+---
+**Español:** [Inicio](Inicio) · [Conceptos](Conceptos) · [Guía rápida](Gu%C3%ADa-r%C3%A1pida) · [Instalación](Instalaci%C3%B3n) · [Preguntas frecuentes](Preguntas-frecuentes)

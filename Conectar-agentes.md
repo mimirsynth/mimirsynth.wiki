@@ -1,3 +1,5 @@
+[English](Connect-agents) · **Español**
+
 # Conectar agentes
 
 Un **agente** (Claude Code, un bot, un script, otro servicio) habla con MimirSynth por HTTP con un **token de API**. Hay dos operaciones principales: **leer** memoria (*recall*) y **escribir** memoria (*propuestas*).

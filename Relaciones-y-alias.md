@@ -1,3 +1,5 @@
+[English](Relations-and-aliases) · **Español**
+
 # Relaciones y alias
 
 Pestaña **Relaciones** de [[Vocabulario]]. Lista todos los **tipos de relación** que usan los hechos del grafo (por ejemplo `RUNS_ON`, `HOSTED_ON`, `DEPENDS_ON`), con cuántos hechos tiene cada uno.

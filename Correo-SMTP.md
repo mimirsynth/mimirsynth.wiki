@@ -1,3 +1,5 @@
+[English](SMTP-email) · **Español**
+
 # Correo SMTP
 
 Sección **Correo (SMTP)** de la administración. Configura el servidor de correo con el que MimirSynth envía **invitaciones** y **enlaces de recuperación de contraseña**. Es opcional: sin él, el administrador copia esos enlaces a mano desde la ficha del usuario.

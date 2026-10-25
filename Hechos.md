@@ -1,3 +1,5 @@
+[English](Facts) · **Español**
+
 # Hechos
 
 Un **hecho** es una afirmación concreta entre dos entidades («El servicio de correo corre en el servidor 2») con la **fecha desde la que es cierta** y, si deja de serlo, **cuándo**. Se extraen de los episodios ([[Diario]]). Esta pantalla es el corazón de la memoria: aquí ves, corriges y controlas el conocimiento.

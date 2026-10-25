@@ -1,3 +1,5 @@
+[English](Installation) · **Español**
+
 # Instalación
 
 ## Requisitos

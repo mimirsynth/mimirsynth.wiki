@@ -1,3 +1,5 @@
+[English](OIDC-identity) · **Español**
+
 # Identidad OIDC
 
 Sección **Identidad (OIDC)** de la administración. Permite que las personas inicien sesión con un **proveedor de identidad externo** (PocketID, Keycloak, Authentik, Entra ID, Google…) además de con su cuenta propia. Es **opcional**: MimirSynth funciona sin él.

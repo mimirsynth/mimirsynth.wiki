@@ -1,3 +1,5 @@
+[English](Recall-and-ingestion) · **Español**
+
 # Recuerdo e ingesta
 
 Dos secciones del grupo **Sistema** de la administración (solo el administrador de la instancia).

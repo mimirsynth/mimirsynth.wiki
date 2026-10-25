@@ -1,3 +1,5 @@
+[English](FAQ) · **Español**
+
 # Preguntas frecuentes
 
 ## General

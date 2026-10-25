@@ -1,29 +1,31 @@
+**English** · [Español](Inicio)
+
 # MimirSynth
 
-**MimirSynth** es una memoria para agentes de IA. Guarda lo que tus agentes (y tú) aprendéis como un **grafo de conocimiento con historia**: los hechos no se sobrescriben, se *invalidan* y se conserva cuándo fueron ciertos. Sobre ese grafo añade usuarios y permisos, una cuarentena para revisar lo que escriben los agentes, una búsqueda que mezcla hechos, textos originales y documentos, y una interfaz web para explorarlo y mantenerlo.
+**MimirSynth** is a memory for AI agents. It stores what your agents (and you) learn as a **knowledge graph with history**: facts are not overwritten, they are *invalidated* and it keeps when they were true. On top of that graph it adds users and permissions, a quarantine to review what agents write, a search that mixes facts, original texts and documents, and a web interface to explore and maintain it.
 
-Esta wiki es la guía de usuario completa. Si buscas el código o quieres contribuir, está en el [repositorio](https://github.com/MimirSynth/mimirsynth).
+This wiki is the complete user guide. If you are looking for the code or want to contribute, it is in the [repository](https://github.com/MimirSynth/mimirsynth).
 
-## Por dónde empezar
-| Si quieres… | Ve a |
+## Where to start
+| If you want to… | Go to |
 |---|---|
-| Entender de qué va (brains, hechos, propuestas…) | [[Conceptos]] |
-| Tenerlo funcionando en 15 minutos | [[Guía rápida]] |
-| Instalarlo con detalle | [[Instalación]] |
-| Conectar un agente (Claude Code u otro) | [[Conectar agentes]] |
-| Saber qué puede hacer cada persona | [[Roles y permisos]] |
+| Understand what it is about (brains, facts, proposals…) | [[Concepts]] |
+| Have it running in 15 minutes | [[Quick start]] |
+| Install it in detail | [[Installation]] |
+| Connect an agent (Claude Code or another) | [[Connect agents]] |
+| Know what each person can do | [[Roles and permissions]] |
 
-## Usar la aplicación (una página por pantalla)
-[[Resumen]] · [[Diario]] · [[Hechos]] · [[Conocimiento]] · [[Preguntar]] · [[Grafo]] · [[Consulta Cypher]] · [[Propuestas]] · [[Vocabulario]] · [[Trabajos]] · [[Mi cuenta]]
+## Using the application (one page per screen)
+[[Overview]] · [[Journal]] · [[Facts]] · [[Knowledge]] · [[Ask]] · [[Graph]] · [[Cypher query]] · [[Proposals]] · [[Vocabulary]] · [[Jobs]] · [[My account]]
 
-## Administrar la instancia
-[[Visión general de la administración]] · [[Administrar brains y miembros]] · [[Administrar usuarios]] · [[Seguridad y doble factor]] · [[Identidad OIDC]] · [[Correo SMTP]] · [[Proveedores de IA]] · [[Carpetas y límites]] · [[Recuerdo e ingesta]] · [[Auditoría]] · [[Referencia de ajustes]]
+## Administering the instance
+[[Administration overview]] · [[Brains and members]] · [[Administer users]] · [[Security and two-factor]] · [[OIDC identity]] · [[SMTP email]] · [[AI providers]] · [[Folders and limits]] · [[Recall and ingestion]] · [[Audit log]] · [[Settings reference]]
 
-## Para agentes y desarrolladores
-[[Conectar agentes]] · [[API REST]] · [[Integración con Claude Code]] · [[Escribir buena memoria]] · [[Memoria documental]] · [[Variables de entorno]]
+## For agents and developers
+[[Connect agents]] · [[REST API]] · [[Claude Code integration]] · [[Writing good memory]] · [[Document memory]] · [[Environment variables]]
 
-## Ayuda
-[[Preguntas frecuentes]] · [[Solución de problemas]] · [[Glosario]]
+## Help
+[[FAQ]] · [[Troubleshooting]] · [[Glossary]]
 
 ---
-*MimirSynth está en desarrollo activo (0.x): la interfaz y la API pueden cambiar entre versiones. Licencia Apache-2.0.*
+*MimirSynth is under active development (0.x): the interface and the API may change between versions. Apache-2.0 license.*

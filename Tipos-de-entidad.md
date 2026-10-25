@@ -1,3 +1,5 @@
+[English](Entity-types) · **Español**
+
 # Tipos de entidad
 
 Pestaña **Tipos de entidad** de [[Vocabulario]]. Lista cada tipo que tienen las entidades del grafo (Servicio, Persona, Servidor…) con su **número de entidades** y su **descripción**.

@@ -1,3 +1,5 @@
+[English](Audit-log) · **Español**
+
 # Auditoría
 
 Sección **Auditoría** de la administración (solo el administrador de la instancia): el **registro de acciones** de administración y de acceso. Sirve para saber **quién hizo qué y cuándo**.

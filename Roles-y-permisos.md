@@ -1,3 +1,5 @@
+[English](Roles-and-permissions) · **Español**
+
 # Roles y permisos
 
 Hay dos niveles: el **rol dentro de cada brain** y el **rol de instancia**.

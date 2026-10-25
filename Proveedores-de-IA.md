@@ -1,3 +1,5 @@
+[English](AI-providers) · **Español**
+
 # Proveedores de IA
 
 Tres secciones de la administración: **Modelo LLM**, **Embeddings** y **Decisor**. Cada una es una tabla de **motores**: un motor es la combinación de un *endpoint*, una clave y un modelo. MimirSynth habla con cualquier servicio **compatible con la API de OpenAI** (Ollama, vLLM, LM Studio, OpenAI, OpenRouter, un gateway propio…).

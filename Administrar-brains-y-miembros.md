@@ -1,3 +1,5 @@
+[English](Brains-and-members) · **Español**
+
 # Administrar brains y miembros
 
 Sección **Acceso al brain** de la administración. Tiene tres tarjetas: el **brain activo**, sus **miembros** y sus **tokens de API**. El brain activo es el que eliges en el selector de la barra lateral.

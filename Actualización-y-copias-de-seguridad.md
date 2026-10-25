@@ -1,3 +1,5 @@
+[English](Upgrade-and-backups) · **Español**
+
 # Actualización y copias de seguridad
 
 ## Actualizar
