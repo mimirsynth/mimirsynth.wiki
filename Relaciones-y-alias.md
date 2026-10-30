@@ -24,6 +24,7 @@ Qué ocurre:
 - El alias se aplica **al leer**: los hechos se muestran, se buscan y se cuentan bajo el nombre canónico.
 - **No modifica los datos del grafo.** Por eso es seguro y reversible.
 - Se aplica también a las ingestas futuras: lo nuevo que llegue con la variante se normaliza.
+- [[Contradicciones]] compara las relaciones después de aplicar los alias, así que los hechos escritos con dos variantes de una relación de un solo valor se comparan entre sí.
 
 ## Quitar un alias
 En la pestaña **Alias** verás todos los alias activos (alias → «se lee como»). **Quitar** devuelve la relación a su nombre propio; los hechos no se tocan.

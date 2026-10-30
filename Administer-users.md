@@ -5,7 +5,7 @@
 The **Users** section of administration (instance administrator only). It manages MimirSynth's **own accounts**: sign-ups, invitations, roles, locks and removals.
 
 ## The table
-One row per person: name, email, **state**, whether they are administrator, access methods (password, 2FA, OIDC providers), last sign-in and number of brains. With sorting and filters per column.
+One row per person: **user** (name and email), **role** (administrator or user), **access** methods (password and linked OIDC providers), **status**, number of **brains** and **last sign-in**. With sorting and filters per column (search by name or email, filter by role and status).
 
 | State | Meaning |
 |---|---|
@@ -32,10 +32,10 @@ Clicking a row opens their side panel:
 - **Disable / Enable.**
 - **New invitation link** (if they have not accepted yet) or **Reset password** (generates a link for them to choose a new one; if email is set up, it is sent).
 - **Unlock** (if locked).
-- **Remove two-factor**: for someone who lost their phone and recovery codes. It signs out their sessions.
+- **Remove two-factor**: for someone who lost their phone and recovery codes. It removes their authenticator app **and their passkeys**, and signs out their sessions.
 - **Sign out its sessions.**
 - **Delete.**
-- **Brains:** all their memberships with their role (change it with the selector), **Remove** from a brain and **Add to a brain**.
+- **Brains:** all their memberships with their role (change it with the selector), **Remove** from a brain and **Add to a brain**. Someone registered automatically through an OIDC provider arrives with that provider's **initial access** ([[OIDC identity]]): it is an ordinary membership, so you can change or remove it here and no later sign-in restores it.
 
 ## Deleting a user
 It **anonymises** the account: its email and name are erased, access, sessions and tokens are removed, and the email is **freed** so it can be invited again. Their **proposals and the audit log are kept** as "Deleted user".

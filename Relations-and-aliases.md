@@ -24,6 +24,7 @@ What happens:
 - The alias applies **on reading**: facts are shown, searched and counted under the canonical name.
 - It **does not modify the graph data.** That is why it is safe and reversible.
 - It also applies to future ingestions: new things arriving with the variant are normalised.
+- [[Contradictions]] compares relations after applying aliases, so facts written with two variants of a single-valued relation are checked against each other.
 
 ## Removing an alias
 In the **Aliases** tab you see all active aliases (alias → "reads as"). **Remove** returns the relation to its own name; the facts are untouched.

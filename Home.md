@@ -4,7 +4,7 @@
 
 **MimirSynth** is a memory for AI agents. It stores what your agents (and you) learn as a **knowledge graph with history**: facts are not overwritten, they are *invalidated* and it keeps when they were true. On top of that graph it adds users and permissions, a quarantine to review what agents write, a search that mixes facts, original texts and documents, and a web interface to explore and maintain it.
 
-This wiki is the complete user guide. If you are looking for the code or want to contribute, it is in the [repository](https://github.com/MimirSynth/mimirsynth).
+This wiki is the complete user guide, in English and [in Spanish](Inicio). If you are looking for the code or want to contribute, it is in the [repository](https://github.com/MimirSynth/mimirsynth).
 
 ## Where to start
 | If you want to… | Go to |
@@ -16,10 +16,13 @@ This wiki is the complete user guide. If you are looking for the code or want to
 | Know what each person can do | [[Roles and permissions]] |
 
 ## Using the application (one page per screen)
-[[Overview]] · [[Journal]] · [[Facts]] · [[Knowledge]] · [[Ask]] · [[Graph]] · [[Cypher query]] · [[Proposals]] · [[Vocabulary]] · [[Jobs]] · [[My account]]
+[[Overview]] · [[Journal]] · [[Facts]] · [[Knowledge]] · [[Ask]] · [[Reference queries]] · [[Graph]] · [[Cypher query]] · [[Proposals]] · [[Vocabulary]] · [[Jobs]] · [[My account]]
+
+## Curating the knowledge
+[[Vocabulary]] · [[Ontology]] · [[Entity types]] · [[Relations and aliases]] · [[Merge duplicates]] · [[Type corrector]] · [[Contradictions]]
 
 ## Administering the instance
-[[Administration overview]] · [[Brains and members]] · [[Administer users]] · [[Security and two-factor]] · [[OIDC identity]] · [[SMTP email]] · [[AI providers]] · [[Folders and limits]] · [[Recall and ingestion]] · [[Audit log]] · [[Settings reference]]
+[[Administration overview]] · [[Brains and members]] · [[Federation]] · [[Secrets]] · [[Notifications]] · [[Administer users]] · [[Security and two-factor]] · [[OIDC identity]] · [[SMTP email]] · [[AI providers]] · [[Folders and limits]] · [[Recall and ingestion]] · [[Audit log]] · [[Settings reference]] · [[Upgrade and backups]]
 
 ## For agents and developers
 [[Connect agents]] · [[REST API]] · [[Claude Code integration]] · [[Writing good memory]] · [[Document memory]] · [[Environment variables]]

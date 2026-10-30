@@ -8,7 +8,7 @@ Pestaña **Duplicados** de [[Vocabulario]]. Muestra **grupos de entidades que pr
 Si la misma entidad existe dos veces, sus hechos quedan repartidos: una búsqueda encuentra la mitad, el grafo muestra dos nodos y el [[Resumen]] cuenta de más.
 
 ## Revisar un grupo
-Cada grupo es una tabla con sus entidades (nombre, tipo, número de hechos). Para cada grupo puedes:
+Cada grupo es una tabla con sus entidades (nombre, tipo, número de hechos y de menciones). Los administradores del brain pueden, en cada grupo:
 - **Hacer principal** a una entidad: será la que se conserva.
 - **Seleccionar** las que se fusionan en ella.
 - **Revisar fusión (N):** abre una ventana de confirmación con el detalle.
@@ -16,7 +16,8 @@ Cada grupo es una tabla con sus entidades (nombre, tipo, número de hechos). Par
 
 ## La fusión
 La ventana de confirmación avisa de que **cambia datos del grafo**. Al fusionar:
-- Los hechos de las entidades fusionadas pasan a la principal.
+- Los hechos y las menciones de las entidades fusionadas pasan a la principal.
+- Las entidades fusionadas quedan **ocultas, no borradas**.
 - Se guarda una **copia previa** de lo afectado.
 - **Los hechos que queden repetidos no se eliminan** (puedes invalidar o borrar los sobrantes en [[Hechos]]).
 

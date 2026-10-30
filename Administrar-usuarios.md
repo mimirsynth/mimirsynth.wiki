@@ -5,7 +5,7 @@
 Sección **Usuarios** de la administración (solo el administrador de la instancia). Gestiona las **cuentas propias** de MimirSynth: altas, invitaciones, roles, bloqueos y bajas.
 
 ## La tabla
-Una fila por persona: nombre, email, **estado**, si es administrador, métodos de acceso (contraseña, 2FA, proveedores OIDC), último acceso y número de brains. Con orden y filtros por columna.
+Una fila por persona: **usuario** (nombre y email), **rol** (administrador o usuario), métodos de **acceso** (contraseña y proveedores OIDC vinculados), **estado**, número de **brains** y **último acceso**. Con orden y filtros por columna (búsqueda por nombre o email, filtro por rol y por estado).
 
 | Estado | Significado |
 |---|---|
@@ -32,10 +32,10 @@ Al pulsar una fila se abre su panel lateral:
 - **Deshabilitar / Habilitar.**
 - **Nuevo enlace de invitación** (si aún no aceptó) o **Restablecer contraseña** (genera un enlace para que elija una nueva; si hay correo, se envía).
 - **Desbloquear** (si está bloqueada).
-- **Quitar doble factor**: para quien perdió el móvil y los códigos de recuperación. Cierra sus sesiones.
+- **Quitar doble factor**: para quien perdió el móvil y los códigos de recuperación. Quita su app de autenticación **y sus llaves de acceso**, y cierra sus sesiones.
 - **Cerrar sus sesiones.**
 - **Eliminar.**
-- **Brains:** todas sus pertenencias con su rol (cámbialo con el selector), **Quitar** de un brain y **Añadir a un brain** nuevo.
+- **Brains:** todas sus pertenencias con su rol (cámbialo con el selector), **Quitar** de un brain y **Añadir a un brain** nuevo. Quien se da de alta solo a través de un proveedor OIDC llega con el **acceso inicial** de ese proveedor ([[Identidad OIDC]]): es una pertenencia normal, así que puedes cambiarla o quitarla aquí y ningún inicio de sesión posterior la repone.
 
 ## Eliminar un usuario
 **Anonimiza** la cuenta: se borran su email y su nombre, se le quitan accesos, sesiones y tokens, y el email queda **libre** para volver a invitarlo. Sus **propuestas y la auditoría se conservan** como «Usuario eliminado».

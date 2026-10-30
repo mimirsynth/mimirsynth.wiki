@@ -7,8 +7,12 @@ A console to run **read-only Cypher** queries directly against the brain's graph
 ## How to use it
 1. Write the query in the text area (or pick one from **Examples**).
 2. Press **Run** or `Ctrl+Enter`.
-3. The result appears in a table. Below you see the number of rows and the milliseconds.
-4. **History** keeps your previous queries so you can repeat them.
+3. The result appears below, with the number of rows and the milliseconds.
+4. **History** keeps your last 12 queries in this browser so you can repeat them.
+
+## The result
+- **Table:** one column per returned value; each column can be sorted and filtered by text.
+- **Graph:** if the result returns nodes or relations (for example `RETURN a, r, b`), this tab opens on its own and draws them on the same canvas as the [[Graph]] screen, with a force layout in 2D. Hovering a node shows its name and type, clicking it highlights it and its neighbourhood, and invalidated facts are drawn with a **dashed line**. It follows the **Graphic effects** chosen on the Graph screen for this device. There are no halos or expansion here.
 
 ## Limits and safety
 - **Read-only:** any query that tries to write (CREATE, DELETE, SET, MERGE…) is rejected.
@@ -21,7 +25,7 @@ A console to run **read-only Cypher** queries directly against the brain's graph
 |---|---|
 | Recently invalidated facts | What has stopped being true lately |
 | Neighbourhood of an entity | All the facts of an entity by name |
-| Most connected entities | Ranking by number of facts |
+| Entities by degree | Ranking by number of facts |
 | Recent episodes | What has been ingested lately |
 | Facts by relation type | How many facts there are per relation |
 

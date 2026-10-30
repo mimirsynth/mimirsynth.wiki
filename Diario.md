@@ -22,7 +22,7 @@ Sobre la lista tienes la barra de filtros:
 
 ## Para qué sirve
 - Comprobar que lo que enviaste llegó y qué hechos produjo.
-- Auditar de dónde salió un dato: desde un hecho puedes buscar su episodio de origen.
+- Auditar de dónde salió un dato.
 - Detectar episodios con **0 hechos**: o no tenían información concreta, o la extracción falló (mira [[Trabajos]]).
 
 > Los episodios son **inmutables**: no se editan. Si algo estaba mal, se corrige invalidando o editando el *hecho* ([[Hechos]]), o se aporta un episodio nuevo que lo contradiga.

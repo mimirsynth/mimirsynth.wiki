@@ -28,27 +28,43 @@ The section lists the **sign-in providers**. Each one has its **own** connection
 > **Upgrading from 0.4 or earlier:** the single provider you had configured (from the interface or from the `MIMIRSYNTH_OIDC_*` variables) is imported **once**, on the first start, as the provider `oidc`, with the **same return URL**: you do not need to change anything at your provider. From then on, manage it only here; the variables are no longer read and you can remove them from `.env`.
 
 ## Who can sign in
-Someone signs in through a provider if they meet **one** of these conditions, always with an **email verified** by the provider:
+Someone signs in through a provider if they meet **one** of these conditions:
 1. Their identity is already **linked** to an account.
-2. They have an **active or invited** account with **the same email**: it is then linked automatically.
-3. Their email is in **Instance administrators**: they are registered as administrator.
-4. The provider has **automatic sign-up** enabled and their email is from one of its **allowed domains**.
+2. They have an **active or invited** account with **the same email**, **verified** by the provider: it is then linked automatically. An invited account becomes active.
+3. Their email is in **Instance administrators** and the provider marks it as **verified**: an administrator account is created.
+4. The provider has **automatic sign-up** enabled and their **verified** email is from one of its **allowed domains**.
+
 In any other case they will see "Your account is not registered on this instance". A **disabled** account does not sign in.
+
+### Unverified emails
+Some providers do not mark the email as verified (Entra ID, for example). For them there is **Accept unverified emails**, so that invitations can be accepted through that provider. With it enabled:
+- An unverified email **only links to an invitation** (an account that has no password or provider yet).
+- It **never** links to an account that is already **active**. That person sees "You already have an account with that email. Sign in as usual and link this provider from My account → Security", and links it from [[My account]] after signing in.
+- It never creates an account: neither **Instance administrators** nor **automatic sign-up** accept an unverified email.
 
 ### Per-provider settings
 | Setting | Default | Notes |
 |---|---|---|
-| **Accept unverified emails** | No | Some providers do not send `email_verified`. If enabled they are accepted, but anyone who can register someone else's email at the provider could sign in as that person. **Do not enable it unless you fully trust the provider** |
+| **Accept unverified emails** | No | Only for providers that do not mark the email as verified. Anyone who can register someone else's email at the provider could accept that person's invitation. **Do not enable it unless you trust the provider** |
 | **Automatic sign-up** | No (invited only) | The account is created without an invitation, only for the allowed domains |
 | **Allowed domains** | empty | Domains (comma-separated, e.g. `example.com`) to which automatic sign-up applies. Empty = none |
+| **Initial access** | empty | Brains that automatically registered people join, as `brain:role` (see below) |
 
 ### Shared settings
 | Setting | Default | Notes |
 |---|---|---|
-| **Instance administrators** | empty | Emails (comma-separated) that are administrators when signing in |
-| **Account management** | empty | URL of your provider's page where password and two-factor are managed; it is linked from [[My account]] |
+| **Instance administrators** | empty | Emails (comma-separated) that get an administrator account the first time they sign in through a provider, only with an email the provider marks as verified |
+| **Account management** | empty | URL of your provider's page where password, passkeys and two-factor are managed; it is linked from [[My account]] |
 
-**Automatic sign-up:** the new account is a **user** (not administrator), **with no access to any brain** except what its groups give it. It is **never** applied to unverified emails, even if you enable "Accept unverified emails".
+**Automatic sign-up:** the new account is a **user** (not administrator) with the provider's **initial access** and whatever its groups grant, and nothing else. It is **never** applied to unverified emails, even if you enable "Accept unverified emails".
+
+### Initial access
+A comma-separated list of `brain:role`, for example `docs:reader, wiki:contributor`, that a person registered through **automatic sign-up** receives:
+- Only the roles `reader` and `contributor` are allowed: anyone from those domains gets them without anyone reviewing them, and what they propose follows the brain's usual path (a curator or the decider).
+- It is applied **once**, when the account is created, as an ordinary membership recorded in the [[Audit log]] (`member.set`, `via=oidc-default:<provider>`). An administrator can change or remove it in [[Administer users]], and no later sign-in restores it.
+- If a group grants a **higher role** on the same brain, the higher one wins.
+- Saving the provider refuses other roles, repeated brains and brains that do not exist; a brain deleted later is skipped.
+- It does not apply to invitations, which bring their own roles.
 
 ## Groups and roles
 If a provider sends each person's **groups** in a field of its identity, you can give roles automatically (each provider has its own rules).
@@ -56,7 +72,7 @@ If a provider sends each person's **groups** in a field of its identity, you can
 | Setting | Default | What it does |
 |---|---|---|
 | **Groups claim** | `groups` | Name of the field with the groups (the provider must include it, with the right scope) |
-| **Administrators group** | empty | Members of this group are **instance administrators** |
+| **Administrators group** | empty | Members of this group are **instance administrators**. Anyone who leaves the group loses the role at their next sign-in, unless they are the last administrator |
 | **Roles by group** | empty | `group=brain:role` rules separated by commas. Roles: `reader`, `contributor`, `curator`, `admin` |
 
 Example for **Roles by group**: `curators=docs:curator, readers=docs:reader`.
@@ -81,6 +97,7 @@ With a provider active, **accounts with passwords keep working**: they serve as 
 | The provider will not save | The issuer does not respond or does not publish the discovery document (use "Test connection") |
 | "invalid redirect_uri" at the provider | The registered return URL does not match the one shown on the provider card (scheme, domain, path) |
 | "Your account is not registered" | No account/invitation with that email, the email is not verified, or the domain is not allowed |
+| "You already have an account with that email…" | The provider sent an unverified email that matches an active account: sign in as usual and link the provider from [[My account]] → Security |
 | Signs in without the expected roles | The provider does not send the groups field, or the claim name does not match |
 | Lost a role after leaving a group | Expected: roles granted by a group are revoked when you leave it |
 | The first sign-in fails and the next works | The provider took too long to answer the discovery request; retry |

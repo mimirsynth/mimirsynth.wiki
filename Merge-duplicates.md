@@ -8,7 +8,7 @@ The **Duplicates** tab of [[Vocabulary]]. It shows **groups of entities that are
 If the same entity exists twice, its facts are split: a search finds half, the graph shows two nodes and the [[Overview]] over-counts.
 
 ## Reviewing a group
-Each group is a table of its entities (name, type, number of facts). For each group you can:
+Each group is a table of its entities (name, type, number of facts and mentions). Brain administrators can, for each group:
 - Make an entity the **primary**: it is the one kept.
 - **Select** the ones that merge into it.
 - **Review merge (N):** opens a confirmation window with the detail.
@@ -16,7 +16,8 @@ Each group is a table of its entities (name, type, number of facts). For each gr
 
 ## The merge
 The confirmation window warns that it **changes graph data**. When merging:
-- The facts of the merged entities move to the primary.
+- The facts and mentions of the merged entities move to the primary.
+- The merged entities are **hidden, not deleted**.
 - A **prior copy** of what is affected is saved.
 - **Facts that end up repeated are not removed** (you can invalidate or delete the surplus in [[Facts]]).
 

@@ -2,7 +2,9 @@
 
 # Referencia de ajustes
 
-Todos los ajustes que se cambian en **Administración** (solo el administrador de la instancia), agrupados por sección. Se aplican **sin reiniciar**. Si existe la variable de entorno equivalente (`MIMIRSYNTH_<CLAVE_EN_MAYÚSCULAS>`), hace de **valor por defecto**, y «Restaurar» vuelve a él. Los secretos (contraseña SMTP, secreto OIDC) se guardan cifrados y no se muestran.
+Todos los ajustes que se cambian en **Administración** (solo el administrador de la instancia), agrupados por sección. Se aplican **sin reiniciar**. Si existe la variable de entorno equivalente (`MIMIRSYNTH_<CLAVE_EN_MAYÚSCULAS>`), hace de **valor por defecto**, y «Restaurar» vuelve a él. La contraseña SMTP se guarda cifrada y no se muestra.
+
+No aparecen aquí porque no son ajustes sueltos: los proveedores OIDC (cada uno con sus propios campos, ver [[Identidad OIDC]]), los motores de IA ([[Proveedores de IA]]), los canales de notificación ([[Notificaciones]]) y las opciones propias de cada brain, como la federación y los secretos ([[Administrar brains y miembros]]).
 
 Esta página se genera a partir del código; ver también [[Visión general de la administración]].
 
@@ -38,23 +40,14 @@ Guía: [[Correo SMTP]]
 | Usuario | `smtp_user` | — | texto | Vacío si el servidor no pide autenticación. |
 | Remitente | `smtp_from` | — | texto | Dirección que aparece como remitente, p. ej. mimirsynth@ejemplo.com. |
 
-## Identidad (OIDC)
+## Identidad
 
 Guía: [[Identidad OIDC]]
 
 | Ajuste | Clave | Por defecto | Rango o valores | Descripción |
 |---|---|---|---|---|
 | URL pública | `public_url` | — | URL | Dirección con la que se accede a la aplicación; se usa para construir la URL de retorno del inicio de sesión (p. ej. https://mimirsynth.ejemplo.com). |
-| Emisor OIDC (issuer) | `oidc_issuer` | — | URL | URL base del proveedor de identidad; debe publicar /.well-known/openid-configuration. |
-| Client ID | `oidc_client_id` | — | texto | Identificador de la aplicación registrada en el proveedor. |
-| Scopes | `oidc_scopes` | `openid profile email` | texto | Permisos que se piden al proveedor, separados por espacios. |
-| Administradores de la instancia | `admin_emails` | — | texto | Emails (separados por comas) que son administradores al iniciar sesión. |
-| Aceptar emails sin verificar | `oidc_trust_unverified_email` | `no` | `no` (No (recomendado)) / `yes` (Sí) | Si el proveedor no marca el email como verificado (algunos no lo envían), solo se aceptará con «Sí». Más cómodo, pero quien pueda registrar un email ajeno en el proveedor podría entrar como esa persona. |
-| Alta automática | `oidc_auto_provision` | `no` | `no` (No (solo invitados)) / `yes` (Sí, para los dominios permitidos) | Con «Sí», quien entre por el proveedor con un email verificado de uno de los dominios permitidos se da de alta solo, sin invitación, con rol de usuario y sin acceso a ningún brain (salvo el que le den sus grupos). Con «No», solo entra quien ya tiene cuenta o invitación. |
-| Dominios permitidos | `oidc_allowed_domains` | — | texto | Dominios de email (separados por comas, p. ej. example.com) a los que se aplica el alta automática. Vacío = ninguno. |
-| Claim de grupos | `oidc_groups_claim` | `groups` | texto | Nombre del campo con los grupos de la persona en la identidad del proveedor (suele ser «groups»; el proveedor debe incluirlo con el scope adecuado). |
-| Grupo de administradores | `oidc_admin_group` | — | texto | Los miembros de este grupo son administradores de la instancia. Solo concede: quitar a alguien del grupo no le retira el rol; hazlo en Usuarios. |
-| Roles por grupo | `oidc_group_roles` | — | texto | Una regla por grupo, separadas por comas, con el formato grupo=brain:rol (roles: reader, contributor, curator, admin). Al iniciar sesión se concede el rol si la persona no tiene ya uno igual o mayor; nunca se rebaja ni se retira. Ejemplo: curadores=docs:curator, lectores=docs:reader. |
+| Administradores de la instancia | `admin_emails` | — | texto | Emails (separados por comas) que entran como administradores la primera vez que inician sesión por OIDC, solo si el proveedor marca el email como verificado. |
 | Gestión de la cuenta | `account_url` | — | URL | Página de tu proveedor donde se gestionan contraseña, llaves de acceso y doble factor; se enlaza desde «Mi cuenta». |
 
 ## Documentos
@@ -85,9 +78,27 @@ Guía: [[Recuerdo e ingesta]]
 | Ajuste | Clave | Por defecto | Rango o valores | Descripción |
 |---|---|---|---|---|
 | Reintentos de la ingesta | `ingest_retries` | `4` | 1–20 | Intentos cuando el modelo responde con límite de tasa o un error transitorio. |
+| Lote al cambiar de modelo de embeddings | `reindex_batch` | `64` textos | 1–512 textos | Textos por lote al recalcular los vectores con otro modelo. Más pequeño reparte mejor la carga en el proveedor. |
+| Pausa entre lotes al cambiar de modelo | `reindex_pause` | `0` s | 0–600 s | Segundos de espera entre lotes para respetar el límite de tasa del proveedor. Con un 429 se espera además lo que indique Retry-After. |
+| Espera del cambio de modelo | `reindex_switch_wait` | `60` s | 1–3600 s | Segundos que el cambio de modelo de embeddings espera a que terminen las escrituras de vectores en curso (ingestas, indexaciones). Si no terminan, el cambio se aplaza y se reintenta; las escrituras nunca se cortan. |
+| Avisar de un cambio de modelo parado | `reindex_orphan_hours` | `24` h | 0–8760 h | Horas que un relleno de embeddings puede estar fallido o parado, con sus vectores sombra ocupando memoria, antes de avisar (evento «reindex.orphan»). |
 | Conservar trabajos terminados | `jobs_keep_days` | `60` días | 1–3650 días | Pasado este plazo se borran los trabajos terminados, fallidos y cancelados. |
 | Conservar reescaneos programados | `jobs_keep_scheduled_days` | `7` días | 1–365 días | Los reescaneos automáticos sin incidencias son ruido (uno cada pocos minutos): se borran antes. |
 
+## Notificaciones
+
+Guía: [[Notificaciones]]
+
+| Ajuste | Clave | Por defecto | Rango o valores | Descripción |
+|---|---|---|---|---|
+| Aviso repetido | `notify_cooldown_minutes` | `60` min | 1–10080 min | Mientras un problema siga abierto no se vuelve a avisar por los canales hasta pasado este plazo (en la campana solo suma una repetición). Un problema resuelto avisa de la recuperación. |
+| Silencio desde | `notify_quiet_start` | — | texto | Hora (HH:MM) a partir de la cual solo se envían los avisos críticos; el resto espera al final del silencio. Vacío = sin horas de silencio. |
+| Silencio hasta | `notify_quiet_end` | — | texto | Hora (HH:MM) en que termina el silencio. Se usa la hora del servidor. |
+| Comprobar el estado cada | `notify_health_minutes` | `10` min | 0–1440 min | Cada cuántos minutos se comprueba que el grafo y los modelos de IA responden (un modelo con clave de pago recibe una llamada mínima). 0 = no comprobar. |
+| Fallos seguidos para avisar | `notify_health_failures` | `2` | 1–10 | Cuántas comprobaciones seguidas deben fallar antes de avisar de que el grafo o un modelo no responde. Con 2, un error puntual de un proveedor no genera aviso. Con 1 se avisa al primer fallo. |
+| Avisar de versiones nuevas | `notify_update_check` | `no` | `no` (No) / `yes` (Sí) | Una vez al día consulta en GitHub si hay una versión más reciente. Es la única conexión de salida que hace la instancia por su cuenta; está desactivada por defecto. |
+| Prohibir redes privadas | `notify_block_private` | `no` | `no` (No) / `yes` (Sí) | Impide que los canales apunten a direcciones privadas o locales (protege de que se use un canal para llegar a servicios internos). Déjalo en «No» si tu ntfy o Gotify están en la red local. |
+| Conservar avisos | `notify_keep_days` | `30` días | 1–3650 días | Pasado este plazo se borran los avisos y su historial de envíos. |
 ## Cómo se guardan
 - Un ajuste solo se guarda si **difiere** de su valor por defecto.
 - Los cambios de un ajuste quedan en la [[Auditoría]] (`settings.set`, `settings.reset`, `settings.secret`).

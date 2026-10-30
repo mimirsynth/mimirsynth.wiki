@@ -7,8 +7,12 @@ Consola para lanzar consultas **Cypher de solo lectura** directamente contra el 
 ## Cómo se usa
 1. Escribe la consulta en el área de texto (o elige una de **Ejemplos**).
 2. Pulsa **Ejecutar** o `Ctrl+Enter`.
-3. El resultado aparece en una tabla. Debajo ves el número de filas y los milisegundos.
-4. **Historial** guarda tus consultas anteriores para repetirlas.
+3. El resultado aparece debajo, con el número de filas y los milisegundos.
+4. **Historial** guarda tus 12 últimas consultas en este navegador para repetirlas.
+
+## El resultado
+- **Tabla:** una columna por cada valor devuelto; cada columna se puede ordenar y filtrar por texto.
+- **Grafo:** si el resultado devuelve nodos o relaciones (por ejemplo `RETURN a, r, b`), esta pestaña se abre sola y los dibuja en el mismo lienzo que la pantalla [[Grafo]], con disposición de fuerza en 2D. Al pasar por encima de un nodo se ven su nombre y su tipo, al pulsarlo se resaltan él y su vecindad, y los hechos invalidados se dibujan con **línea discontinua**. Sigue los **Efectos gráficos** elegidos en la pantalla Grafo para este dispositivo. Aquí no hay halos ni expansión.
 
 ## Límites y seguridad
 - **Solo lectura:** cualquier consulta que intente escribir (CREATE, DELETE, SET, MERGE…) se rechaza.
@@ -21,8 +25,8 @@ Consola para lanzar consultas **Cypher de solo lectura** directamente contra el 
 |---|---|
 | Hechos invalidados recientes | Qué ha dejado de ser cierto últimamente |
 | Vecindad de una entidad | Todos los hechos de una entidad por nombre |
-| Entidades más conectadas | Ranking por número de hechos |
-| Episodios más recientes | Qué se ha ingerido últimamente |
+| Entidades por grado | Ranking por número de hechos |
+| Episodios recientes | Qué se ha ingerido últimamente |
 | Hechos por tipo de relación | Cuántos hechos hay por relación |
 
 ## Modelo de datos (para escribir tus consultas)

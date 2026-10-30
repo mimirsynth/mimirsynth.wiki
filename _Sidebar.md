@@ -13,16 +13,21 @@
 - [[Facts]]
 - [[Knowledge]]
 - [[Ask]]
+- [[Reference queries]]
 - [[Graph]]
 - [[Cypher query]]
 - [[Proposals]]
 - [[Vocabulary]]
+- [[Contradictions]]
 - [[Jobs]]
 - [[My account]]
 
 **Administer**
 - [[Administration overview]]
 - [[Brains and members]]
+- [[Federation]]
+- [[Secrets]]
+- [[Notifications]]
 - [[Administer users]]
 - [[Security and two-factor]]
 - [[OIDC identity]]
@@ -48,4 +53,16 @@
 - [[Troubleshooting]]
 
 ---
-**Español:** [Inicio](Inicio) · [Conceptos](Conceptos) · [Guía rápida](Gu%C3%ADa-r%C3%A1pida) · [Instalación](Instalaci%C3%B3n) · [Preguntas frecuentes](Preguntas-frecuentes)
+<details>
+<summary><b>Español</b></summary>
+
+**Empezar:** [[Conceptos]] · [[Guía rápida]] · [[Instalación]] · [[Actualización y copias de seguridad]] · [[HTTPS y proxy inverso]]
+
+**Usar:** [[Resumen]] · [[Diario]] · [[Hechos]] · [[Conocimiento]] · [[Preguntar]] · [[Consultas de referencia]] · [[Grafo]] · [[Consulta Cypher]] · [[Propuestas]] · [[Vocabulario]] · [[Contradicciones]] · [[Trabajos]] · [[Mi cuenta]]
+
+**Administrar:** [[Visión general de la administración]] · [[Administrar brains y miembros]] · [[Federación]] · [[Secretos]] · [[Notificaciones]] · [[Administrar usuarios]] · [[Seguridad y doble factor]] · [[Identidad OIDC]] · [[Correo SMTP]] · [[Proveedores de IA]] · [[Carpetas y límites]] · [[Recuerdo e ingesta]] · [[Auditoría]] · [[Referencia de ajustes]] · [[Roles y permisos]]
+
+**Agentes:** [[Conectar agentes]] · [[API REST]] · [[Integración con Claude Code]] · [[Escribir buena memoria]] · [[Memoria documental]]
+
+**Referencia:** [[Variables de entorno]] · [[Glosario]] · [[Preguntas frecuentes]] · [[Solución de problemas]]
+</details>

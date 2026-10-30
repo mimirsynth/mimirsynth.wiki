@@ -4,7 +4,7 @@
 
 **MimirSynth** es una memoria para agentes de IA. Guarda lo que tus agentes (y tú) aprendéis como un **grafo de conocimiento con historia**: los hechos no se sobrescriben, se *invalidan* y se conserva cuándo fueron ciertos. Sobre ese grafo añade usuarios y permisos, una cuarentena para revisar lo que escriben los agentes, una búsqueda que mezcla hechos, textos originales y documentos, y una interfaz web para explorarlo y mantenerlo.
 
-Esta wiki es la guía de usuario completa. Si buscas el código o quieres contribuir, está en el [repositorio](https://github.com/MimirSynth/mimirsynth).
+Esta wiki es la guía de usuario completa, en castellano y [en inglés](Home). Si buscas el código o quieres contribuir, está en el [repositorio](https://github.com/MimirSynth/mimirsynth).
 
 ## Por dónde empezar
 | Si quieres… | Ve a |
@@ -16,10 +16,13 @@ Esta wiki es la guía de usuario completa. Si buscas el código o quieres contri
 | Saber qué puede hacer cada persona | [[Roles y permisos]] |
 
 ## Usar la aplicación (una página por pantalla)
-[[Resumen]] · [[Diario]] · [[Hechos]] · [[Conocimiento]] · [[Preguntar]] · [[Grafo]] · [[Consulta Cypher]] · [[Propuestas]] · [[Vocabulario]] · [[Trabajos]] · [[Mi cuenta]]
+[[Resumen]] · [[Diario]] · [[Hechos]] · [[Conocimiento]] · [[Preguntar]] · [[Consultas de referencia]] · [[Grafo]] · [[Consulta Cypher]] · [[Propuestas]] · [[Vocabulario]] · [[Trabajos]] · [[Mi cuenta]]
+
+## Cuidar el conocimiento
+[[Vocabulario]] · [[Ontología]] · [[Tipos de entidad]] · [[Relaciones y alias]] · [[Fusionar duplicados]] · [[Corrector de tipos]] · [[Contradicciones]]
 
 ## Administrar la instancia
-[[Visión general de la administración]] · [[Administrar brains y miembros]] · [[Administrar usuarios]] · [[Seguridad y doble factor]] · [[Identidad OIDC]] · [[Correo SMTP]] · [[Proveedores de IA]] · [[Carpetas y límites]] · [[Recuerdo e ingesta]] · [[Auditoría]] · [[Referencia de ajustes]]
+[[Visión general de la administración]] · [[Administrar brains y miembros]] · [[Federación]] · [[Secretos]] · [[Notificaciones]] · [[Administrar usuarios]] · [[Seguridad y doble factor]] · [[Identidad OIDC]] · [[Correo SMTP]] · [[Proveedores de IA]] · [[Carpetas y límites]] · [[Recuerdo e ingesta]] · [[Auditoría]] · [[Referencia de ajustes]] · [[Actualización y copias de seguridad]]
 
 ## Para agentes y desarrolladores
 [[Conectar agentes]] · [[API REST]] · [[Integración con Claude Code]] · [[Escribir buena memoria]] · [[Memoria documental]] · [[Variables de entorno]]
